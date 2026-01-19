@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Resultado</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>Resultado Final</h2>
+
+        <div class="resultado">
+            <p>Promedio: {{ promedio | round(1) }}</p>
+            <p>Asistencia: {{ asistencia }}%</p>
+
+            {% if estado == 'APROBADO' %}
+                <p class="aprobado">Estado: APROBADO</p>
+            {% else %}
+                <p class="reprobado">Estado: REPROBADO</p>
+            {% endif %}
+        </div>
+
+        <a href="/">Volver al inicio</a>
+    </div>
+</body>
+</html>
